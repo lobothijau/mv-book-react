@@ -1,0 +1,129 @@
+export const en = {
+  common: {
+    continue: 'Continue',
+    back: 'Back',
+    confirmBooking: 'Confirm Booking',
+    today: 'Today',
+    tomorrow: 'Tomorrow',
+    slotsAvailable: '{count} slots available',
+    reasonsSelected: '{count} reason selected',
+    reasonsSelectedPlural: '{count} reasons selected',
+  },
+
+  app: {
+    brand: 'ModernVet',
+  },
+
+  patient: {
+    title: "Let's get started",
+    subtitle: 'Tell us about you and your pet',
+    phoneLabel: 'Phone number',
+    phonePlaceholder: '812345678910',
+    phoneHint: "We'll check if you have an existing account",
+  },
+
+  otp: {
+    title: 'Verify your number',
+    subtitle: 'One last step before we confirm your booking',
+    verifyTitle: 'Verify your phone number',
+    verifySubtitle: "We've sent a verification code to",
+    enterCode: 'Enter verification code',
+    codeSentTo: 'Verification code sent via SMS to',
+    codeSentGeneric: 'We sent a 6-digit code to your phone',
+    verified: 'OTP verified successfully.',
+    resend: "Didn't get the code?",
+    resendAction: 'Send again.',
+  },
+
+  species: {
+    title: 'What type of pet do you have?',
+    subtitle: "Select your pet's species",
+    cat: 'Cat',
+    dog: 'Dog',
+    goat: 'Goat',
+    bunny: 'Bunny',
+    turtle: 'Turtle',
+    snake: 'Snake',
+    fish: 'Fish',
+    bird: 'Bird',
+  },
+
+  petName: {
+    label: "{species}'s name",
+    labelFallback: "Pet's name",
+    placeholder: 'e.g., Milo, Bruno, Whiskers...',
+  },
+
+  myPet: {
+    title: 'Which pet are you booking for?',
+    subtitle: 'Select from your registered pets',
+  },
+
+  reasons: {
+    title: 'What brings you in?',
+    subtitle: 'Select one or more reasons for your visit',
+    searchPlaceholder: 'Search reasons',
+    noResults: 'No reasons found matching your search',
+    availableAllLocations: 'Available in all locations',
+    // Categories
+    all: 'All',
+    preventiveCare: 'Preventive Care',
+    medical: 'Medical',
+    grooming: 'Grooming',
+    dental: 'Dental',
+    surgery: 'Surgery',
+    emergency: 'Emergency',
+    // Reason names
+    vaccination: 'Vaccination',
+    vaccinationDesc: 'Annual vaccines, boosters, and preventive shots',
+    checkup: 'General Checkup',
+    checkupDesc: 'Routine health examination and wellness check',
+    groomingName: 'Grooming',
+    groomingDesc: 'Bath, haircut, nail trimming, and ear cleaning',
+    dentalCare: 'Dental Care',
+    dentalCareDesc: 'Teeth cleaning, dental examination, and oral health',
+    skinIssues: 'Skin Issues',
+    skinIssuesDesc: 'Rashes, allergies, itching, and skin conditions',
+    digestive: 'Digestive Problems',
+    digestiveDesc: 'Vomiting, diarrhea, appetite changes',
+    injury: 'Injury/Wound',
+    injuryDesc: 'Cuts, wounds, sprains, and physical injuries',
+    surgeryConsult: 'Surgery Consultation',
+    surgeryConsultDesc: 'Pre-surgery consultation and surgical procedures',
+    spayNeuter: 'Spay/Neuter',
+    spayNeuterDesc: 'Sterilization surgery for pets',
+    deworming: 'Deworming',
+    dewormingDesc: 'Internal parasite treatment and prevention',
+    fleaTick: 'Flea & Tick Treatment',
+    fleaTickDesc: 'External parasite treatment and prevention',
+    eyeProblems: 'Eye Problems',
+    eyeProblemsDesc: 'Eye infections, discharge, and vision issues',
+  },
+
+  vet: {
+    title: 'Choose your vet',
+    subtitle: 'Select a clinic, date, and time for your appointment',
+    selectClinic: 'Select a clinic',
+    selectClinicPlaceholder: 'Select a clinic...',
+    findingNearest: 'Finding nearest clinic...',
+    nearestToYou: 'Nearest to your location',
+    selectDate: 'Select a date',
+    availableVets: 'Available veterinarians',
+    generalPractitioner: 'General practitioner',
+    selectTime: 'Select a time',
+  },
+
+  success: {
+    title: 'Booking Confirmed!',
+    subtitle: "We've sent a confirmation to {phone}",
+    pet: 'Pet',
+    veterinarian: 'Veterinarian',
+    location: 'Location',
+    date: 'Date',
+    time: 'Time',
+    reasonsForVisit: 'Reasons for visit',
+    bookAnother: 'Book Another Appointment',
+  },
+} as const;
+
+export type TranslationKeys = typeof en;
