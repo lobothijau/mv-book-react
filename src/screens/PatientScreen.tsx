@@ -42,9 +42,9 @@ export function PatientScreen() {
 
   return (
     <div className="space-y-8">
-      <div>
-        <h1 className="text-2xl font-bold">{t.patient.title}</h1>
-        <p className="text-muted-foreground mt-1">
+      <div className='text-center'>
+        <h1 className="font-bold text-2xl">{t.patient.title}</h1>
+        <p className="mt-1 text-muted-foreground">
           {t.patient.subtitle}
         </p>
       </div>
@@ -98,7 +98,7 @@ export function PatientScreen() {
           size="lg"
         >
           {t.common.continue}
-          <ArrowRight className="ml-2 h-4 w-4" />
+          <ArrowRight className="ml-2 w-4 h-4" />
         </Button>
       </div>
     </div>
