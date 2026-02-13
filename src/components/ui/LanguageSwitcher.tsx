@@ -1,28 +1,33 @@
 import { useTranslation, type Locale } from '@/i18n';
 import { cn } from '@/utils/cn';
 
-const locales: { id: Locale; label: string }[] = [
-  { id: 'en', label: 'EN' },
-  { id: 'id', label: 'ID' },
+const locales: { id: Locale; label: string; flag: string }[] = [
+  { id: 'en', label: 'EN', flag: '/images/flags/flag-en.png' },
+  { id: 'id', label: 'ID', flag: '/images/flags/flag-id.png' },
 ];
 
 export function LanguageSwitcher() {
   const { locale, setLocale } = useTranslation();
 
   return (
-    <div className="flex items-center gap-0.5 bg-muted rounded-lg p-0.5">
+    <div className="flex items-center gap-1 rounded-lg bg-primary-light py-1 px-2">
       {locales.map((l) => (
         <button
           key={l.id}
           onClick={() => setLocale(l.id)}
           className={cn(
-            'px-3 py-1.5 text-xs font-semibold rounded-md transition-all',
+            'flex w-[60px] items-center justify-center gap-1 rounded-lg py-1 px-[5px] transition-all',
             locale === l.id
-              ? 'bg-white text-primary shadow-sm'
-              : 'text-muted-foreground hover:text-foreground'
+              ? 'bg-white text-primary'
+              : 'text-foreground hover:bg-white/50'
           )}
         >
-          {l.label}
+          <img
+            src={l.flag}
+            alt={l.label}
+            className="h-5 w-5 rounded-full object-cover"
+          />
+          <span className="text-base font-bold">{l.label}</span>
         </button>
       ))}
     </div>
