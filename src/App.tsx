@@ -33,37 +33,58 @@ function App() {
 
   return (
     <div className="min-h-screen bg-background">
-      <div className="max-w-md mx-auto px-4 py-8">
+      <div className="max-w-3xl mx-auto px-4 py-8">
         <div className="mb-6">
-          <div className="flex items-center justify-between">
-            <h2 className="text-lg font-semibold text-primary">{t.app.brand}</h2>
-            <LanguageSwitcher />
+          <div className="relative flex items-center justify-center">
+            <img src="/images/logo.svg" alt={t.app.brand} className="h-7" />
+            <div className="absolute right-0">
+              <LanguageSwitcher />
+            </div>
           </div>
-          <div className="flex gap-1 mt-2">
-            {['patient', 'reasons', 'vet-selection', 'otp', 'success'].map((screen, index) => {
-              const screens = ['patient', 'reasons', 'vet-selection', 'otp', 'success'];
-              const currentIndex = screens.indexOf(currentScreen);
-              const isCompleted = index < currentIndex;
-              const isCurrent = screen === currentScreen;
+          {(() => {
+            const steps = [
+              { label: t.app.steps.basicInfo, screens: ['patient'] },
+              { label: t.app.steps.chooseSlot, screens: ['reasons', 'vet-selection'] },
+              { label: t.app.steps.verify, screens: ['otp'] },
+              { label: t.app.steps.confirmed, screens: ['success'] },
+            ];
+            const currentStepIndex = steps.findIndex((step) =>
+              step.screens.includes(currentScreen)
+            );
+            const progress = ((currentStepIndex + 1) / steps.length) * 100;
 
-              if (currentScreen === 'success') {
-                return null;
-              }
-
-              return (
-                <div
-                  key={screen}
-                  className={`h-1 flex-1 rounded-full transition-colors ${
-                    isCompleted
-                      ? 'bg-primary'
-                      : isCurrent
-                        ? 'bg-primary/50'
-                        : 'bg-muted'
-                  }`}
-                />
-              );
-            })}
-          </div>
+            return (
+              <div className="mt-3 flex flex-col gap-3">
+                <div className="flex items-center">
+                  {steps.map((step, index) => (
+                    <span
+                      key={step.label}
+                      className={`flex-1 text-xs ${index === 0 ? 'text-left' : index === steps.length - 1 ? 'text-right' : 'text-center'} ${
+                        index <= currentStepIndex
+                          ? 'text-primary'
+                          : 'text-placeholder'
+                      }`}
+                    >
+                      {step.label}
+                    </span>
+                  ))}
+                </div>
+                <div className="relative h-2 rounded-full bg-primary-light">
+                  <div
+                    className="absolute inset-y-0 left-0 rounded-full bg-primary transition-all duration-300"
+                    style={{ width: `${progress}%` }}
+                  />
+                  {[1, 2, 3].map((i) => (
+                    <div
+                      key={i}
+                      className="absolute top-0 h-full w-0.5 bg-white/50"
+                      style={{ left: `${(i / steps.length) * 100}%` }}
+                    />
+                  ))}
+                </div>
+              </div>
+            );
+          })()}
         </div>
 
         <AnimatePresence mode="wait">

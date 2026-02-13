@@ -12,6 +12,12 @@ export const en = {
 
   app: {
     brand: 'ModernVet',
+    steps: {
+      basicInfo: 'Basic Info',
+      chooseSlot: 'Choose Slot',
+      verify: 'Verify',
+      confirmed: 'Confirmed',
+    },
   },
 
   patient: {

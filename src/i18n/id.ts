@@ -14,6 +14,12 @@ export const id: TranslationKeys = {
 
   app: {
     brand: 'ModernVet',
+    steps: {
+      basicInfo: 'Info Dasar',
+      chooseSlot: 'Pilih Jadwal',
+      verify: 'Verifikasi',
+      confirmed: 'Konfirmasi',
+    },
   },
 
   patient: {
