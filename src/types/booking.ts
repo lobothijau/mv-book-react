@@ -1,4 +1,4 @@
-export type Species = 'cat' | 'dog' | 'goat' | 'bunny' | 'turtle' | 'snake' | 'fish' | 'bird';
+export type Species = 'cat' | 'dog' | 'bird' | 'guinea-pig' | 'rabbit' | 'fish' | 'ferret' | 'turtle' | 'marsupial' | 'rodent' | 'snake' | 'lizard' | 'other';
 
 export interface Pet {
   id: string;
@@ -57,6 +57,7 @@ export interface BookingState {
   otp: string;
   selectedPetId: string | null;
   existingUser: User | null;
+  newUserName: string;
   newPetSpecies: Species | null;
   newPetName: string;
 
@@ -78,6 +79,7 @@ export interface BookingState {
   setOtp: (otp: string) => void;
   setSelectedPetId: (petId: string | null) => void;
   setExistingUser: (user: User | null) => void;
+  setNewUserName: (name: string) => void;
   setNewPetSpecies: (species: Species | null) => void;
   setNewPetName: (name: string) => void;
   toggleReason: (reasonId: string) => void;

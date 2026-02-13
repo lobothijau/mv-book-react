@@ -1,6 +1,4 @@
-import { FloatingInput } from '@/components/ui/FloatingInput';
-import { PawPrint } from 'lucide-react';
-import { useTranslation, interpolate } from '@/i18n';
+import { useTranslation } from '@/i18n';
 
 interface PetNameFieldProps {
   value: string;
@@ -8,22 +6,20 @@ interface PetNameFieldProps {
   species: string | null;
 }
 
-export function PetNameField({ value, onChange, species }: PetNameFieldProps) {
+export function PetNameField({ value, onChange }: PetNameFieldProps) {
   const { t } = useTranslation();
 
-  const label = species
-    ? interpolate(t.petName.label, { species })
-    : t.petName.labelFallback;
-
   return (
-    <div className="space-y-2" data-waterfall-step>
-      <FloatingInput
-        label={label}
+    <div className="flex flex-col gap-2" data-waterfall-step>
+      <label className="text-base font-bold text-foreground">
+        {t.petName.label}
+      </label>
+      <input
         type="text"
         placeholder={t.petName.placeholder}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        leadingIcon={<PawPrint className="h-4 w-4" />}
+        className="h-12 w-full rounded-lg border border-placeholder bg-white px-4 text-base text-foreground placeholder:text-placeholder focus:border-primary focus:outline-none"
       />
     </div>
   );

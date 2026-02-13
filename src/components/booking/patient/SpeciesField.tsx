@@ -1,4 +1,4 @@
-import { Label } from '@/components/ui/Label';
+import { useRef, useCallback } from 'react';
 import { speciesOptions } from '@/data/species';
 import { cn } from '@/utils/cn';
 import type { Species } from '@/types/booking';
@@ -9,46 +9,71 @@ interface SpeciesFieldProps {
   onChange: (species: Species) => void;
 }
 
-const speciesKeyMap: Record<string, keyof typeof import('@/i18n/en').en.species> = {
-  cat: 'cat',
-  dog: 'dog',
-  goat: 'goat',
-  bunny: 'bunny',
-  turtle: 'turtle',
-  snake: 'snake',
-  fish: 'fish',
-  bird: 'bird',
-};
-
 export function SpeciesField({ value, onChange }: SpeciesFieldProps) {
   const { t } = useTranslation();
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const isDragging = useRef(false);
+  const startX = useRef(0);
+  const scrollLeft = useRef(0);
+  const hasDragged = useRef(false);
+
+  const handleMouseDown = useCallback((e: React.MouseEvent) => {
+    isDragging.current = true;
+    hasDragged.current = false;
+    startX.current = e.pageX - (scrollRef.current?.offsetLeft ?? 0);
+    scrollLeft.current = scrollRef.current?.scrollLeft ?? 0;
+  }, []);
+
+  const handleMouseMove = useCallback((e: React.MouseEvent) => {
+    if (!isDragging.current || !scrollRef.current) return;
+    e.preventDefault();
+    const x = e.pageX - scrollRef.current.offsetLeft;
+    const walk = x - startX.current;
+    if (Math.abs(walk) > 3) hasDragged.current = true;
+    scrollRef.current.scrollLeft = scrollLeft.current - walk;
+  }, []);
+
+  const handleMouseUp = useCallback(() => {
+    isDragging.current = false;
+  }, []);
 
   return (
-    <div className="space-y-2" data-waterfall-step>
-      <Label className="text-base font-medium">{t.species.title}</Label>
-      <p className="text-sm text-muted-foreground">
-        {t.species.subtitle}
-      </p>
-      <div className="flex gap-3 overflow-x-auto py-3 -mx-1 px-1 scrollbar-hide [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-        {speciesOptions.map((species) => {
-          const key = speciesKeyMap[species.id] || species.id;
-          const name = (t.species as Record<string, string>)[key] || species.name;
-          return (
-            <button
-              key={species.id}
-              onClick={() => onChange(species.id)}
-              className={cn(
-                'flex flex-col items-center gap-2 p-4 rounded-xl border transition-all min-w-[80px] snap-start',
-                value === species.id
-                  ? 'border-primary bg-accent shadow-sm'
-                  : 'border-input hover:border-primary bg-card'
-              )}
-            >
-              <span className="text-3xl">{species.emoji}</span>
-              <span className="text-sm font-medium text-foreground">{name}</span>
-            </button>
-          );
-        })}
+    <div className="flex flex-col gap-2" data-waterfall-step>
+      <label className="text-base font-bold text-foreground">
+        {t.species.title}
+      </label>
+      <div
+        ref={scrollRef}
+        onMouseDown={handleMouseDown}
+        onMouseMove={handleMouseMove}
+        onMouseUp={handleMouseUp}
+        onMouseLeave={handleMouseUp}
+        className="cursor-grab overflow-x-auto active:cursor-grabbing [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+      >
+        <div className="flex gap-2">
+          {speciesOptions.map((species) => {
+            const name =
+              (t.species as Record<string, string>)[species.id] || species.name;
+            const isSelected = value === species.id;
+            return (
+              <button
+                key={species.id}
+                onClick={() => {
+                  if (!hasDragged.current) onChange(species.id);
+                }}
+                className={cn(
+                  'flex h-[94px] w-20 shrink-0 flex-col items-center justify-center gap-1 rounded-lg border transition-all select-none',
+                  isSelected
+                    ? 'border-primary bg-primary text-white'
+                    : 'border-placeholder bg-white text-foreground'
+                )}
+              >
+                <span className="text-2xl">{species.emoji}</span>
+                <span className="text-xs">{name}</span>
+              </button>
+            );
+          })}
+        </div>
       </div>
     </div>
   );

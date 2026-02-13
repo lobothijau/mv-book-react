@@ -23,9 +23,14 @@ export const en = {
   patient: {
     title: "Let's get started",
     subtitle: 'Tell us about you and your pet',
-    phoneLabel: 'Phone number',
-    phonePlaceholder: '812345678910',
+    phoneLabel: 'Phone Number',
+    phonePlaceholder: '812 3456 7890',
     phoneHint: "We'll check if you have an existing account",
+    edit: 'Edit',
+    registeredMessage: 'This phone number is already registered with modernvet',
+    downloadApp: 'Download modernvet App',
+    downloadAppSubtitle: 'Scan the QR code below to download and login with your phone number',
+    enterDifferentPhone: 'Enter different phone number',
   },
 
   otp: {
@@ -41,22 +46,32 @@ export const en = {
     resendAction: 'Send again.',
   },
 
+  name: {
+    label: 'What is your name?',
+    placeholder: 'Your name',
+  },
+
   species: {
     title: 'What type of pet do you have?',
     subtitle: "Select your pet's species",
     cat: 'Cat',
     dog: 'Dog',
-    goat: 'Goat',
-    bunny: 'Bunny',
-    turtle: 'Turtle',
-    snake: 'Snake',
-    fish: 'Fish',
     bird: 'Bird',
+    'guinea-pig': 'Guinea Pig',
+    rabbit: 'Rabbit',
+    fish: 'Fish',
+    ferret: 'Ferret',
+    turtle: 'Turtle',
+    marsupial: 'Marsupial',
+    rodent: 'Rodent',
+    snake: 'Snake',
+    lizard: 'Lizard',
+    other: 'Other',
   },
 
   petName: {
-    label: "{species}'s name",
-    labelFallback: "Pet's name",
+    label: "What's your pet's name?",
+    labelFallback: "What's your pet's name?",
     placeholder: 'e.g., Milo, Bruno, Whiskers...',
   },
 

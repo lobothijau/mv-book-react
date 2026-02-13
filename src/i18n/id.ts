@@ -25,9 +25,14 @@ export const id: TranslationKeys = {
   patient: {
     title: 'Mari kita mulai',
     subtitle: 'Ceritakan tentang kamu dan hewan peliharaanmu',
-    phoneLabel: 'Nomor telepon',
-    phonePlaceholder: '812345678910',
+    phoneLabel: 'Nomor Telepon',
+    phonePlaceholder: '812 3456 7890',
     phoneHint: 'Kami akan memeriksa apakah kamu sudah punya akun',
+    edit: 'Edit',
+    registeredMessage: 'Nomor telepon ini sudah terdaftar di modernvet',
+    downloadApp: 'Download Aplikasi modernvet',
+    downloadAppSubtitle: 'Scan kode QR di bawah untuk download dan login dengan nomor teleponmu',
+    enterDifferentPhone: 'Masukkan nomor telepon lain',
   },
 
   otp: {
@@ -43,22 +48,32 @@ export const id: TranslationKeys = {
     resendAction: 'Kirim ulang.',
   },
 
+  name: {
+    label: 'Siapa nama kamu?',
+    placeholder: 'Nama kamu',
+  },
+
   species: {
     title: 'Jenis hewan peliharaan apa?',
     subtitle: 'Pilih jenis hewan peliharaanmu',
     cat: 'Kucing',
     dog: 'Anjing',
-    goat: 'Kambing',
-    bunny: 'Kelinci',
-    turtle: 'Kura-kura',
-    snake: 'Ular',
-    fish: 'Ikan',
     bird: 'Burung',
+    'guinea-pig': 'Marmut',
+    rabbit: 'Kelinci',
+    fish: 'Ikan',
+    ferret: 'Ferret',
+    turtle: 'Kura-kura',
+    marsupial: 'Marsupial',
+    rodent: 'Tikus',
+    snake: 'Ular',
+    lizard: 'Kadal',
+    other: 'Lainnya',
   },
 
   petName: {
-    label: 'Nama {species}',
-    labelFallback: 'Nama hewan peliharaan',
+    label: 'Siapa nama hewan peliharaanmu?',
+    labelFallback: 'Siapa nama hewan peliharaanmu?',
     placeholder: 'contoh: Milo, Bruno, Whiskers...',
   },
 

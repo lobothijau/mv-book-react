@@ -8,11 +8,16 @@ export interface SpeciesOption {
 
 export const speciesOptions: SpeciesOption[] = [
   { id: 'cat', name: 'Cat', emoji: '🐱' },
-  { id: 'dog', name: 'Dog', emoji: '🐕' },
-  { id: 'goat', name: 'Goat', emoji: '🐐' },
-  { id: 'bunny', name: 'Bunny', emoji: '🐰' },
+  { id: 'dog', name: 'Dog', emoji: '🐶' },
+  { id: 'bird', name: 'Bird', emoji: '🦜' },
+  { id: 'guinea-pig', name: 'Guinea Pig', emoji: '🐹' },
+  { id: 'rabbit', name: 'Rabbit', emoji: '🐰' },
+  { id: 'fish', name: 'Fish', emoji: '🐠' },
+  { id: 'ferret', name: 'Ferret', emoji: '🦦' },
   { id: 'turtle', name: 'Turtle', emoji: '🐢' },
+  { id: 'marsupial', name: 'Marsupial', emoji: '🦘' },
+  { id: 'rodent', name: 'Rodent', emoji: '🐭' },
   { id: 'snake', name: 'Snake', emoji: '🐍' },
-  { id: 'fish', name: 'Fish', emoji: '🐟' },
-  { id: 'bird', name: 'Bird', emoji: '🐦' },
+  { id: 'lizard', name: 'Lizard', emoji: '🦎' },
+  { id: 'other', name: 'Other', emoji: '🐾' },
 ];

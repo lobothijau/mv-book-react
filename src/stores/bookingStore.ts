@@ -7,6 +7,7 @@ const initialState = {
   otp: '',
   selectedPetId: null,
   existingUser: null,
+  newUserName: '',
   newPetSpecies: null,
   newPetName: '',
   selectedReasons: [],
@@ -26,6 +27,7 @@ export const useBookingStore = create<BookingState>((set) => ({
   setOtp: (otp: string) => set({ otp }),
   setSelectedPetId: (petId: string | null) => set({ selectedPetId: petId }),
   setExistingUser: (user: User | null) => set({ existingUser: user }),
+  setNewUserName: (name: string) => set({ newUserName: name }),
   setNewPetSpecies: (species: Species | null) => set({ newPetSpecies: species }),
   setNewPetName: (name: string) => set({ newPetName: name }),
 
