@@ -32,12 +32,12 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      <div className="max-w-3xl mx-auto px-4 py-8">
+    <div className="bg-background min-h-screen">
+      <div className="mx-auto max-w-3xl px-4 py-8">
         <div className="mb-6">
-          <div className="relative flex items-center justify-center">
+          <div className="relative flex justify-center items-center">
             <img src="/images/logo.svg" alt={t.app.brand} className="h-7" />
-            <div className="absolute right-0">
+            <div className="right-0 absolute">
               <LanguageSwitcher />
             </div>
           </div>
@@ -54,7 +54,7 @@ function App() {
             const progress = ((currentStepIndex + 1) / steps.length) * 100;
 
             return (
-              <div className="mt-3 flex flex-col gap-3">
+              <div className="flex flex-col gap-3 mt-8">
                 <div className="flex items-center">
                   {steps.map((step, index) => (
                     <span
@@ -69,15 +69,15 @@ function App() {
                     </span>
                   ))}
                 </div>
-                <div className="relative h-2 rounded-full bg-primary-light">
+                <div className="relative bg-primary-light rounded-full h-2">
                   <div
-                    className="absolute inset-y-0 left-0 rounded-full bg-primary transition-all duration-300"
+                    className="left-0 absolute inset-y-0 bg-primary rounded-full transition-all duration-300"
                     style={{ width: `${progress}%` }}
                   />
                   {[1, 2, 3].map((i) => (
                     <div
                       key={i}
-                      className="absolute top-0 h-full w-0.5 bg-white/50"
+                      className="top-0 absolute bg-white/50 w-0.5 h-full"
                       style={{ left: `${(i / steps.length) * 100}%` }}
                     />
                   ))}
@@ -87,17 +87,19 @@ function App() {
           })()}
         </div>
 
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={currentScreen}
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -20 }}
-            transition={{ duration: 0.2 }}
-          >
-            {renderScreen()}
-          </motion.div>
-        </AnimatePresence>
+        <div className="mx-auto max-w-md">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={currentScreen}
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -20 }}
+              transition={{ duration: 0.2 }}
+            >
+              {renderScreen()}
+            </motion.div>
+          </AnimatePresence>
+        </div>
       </div>
     </div>
   );
