@@ -23,17 +23,9 @@ export function useBookingForm() {
     store.newPetName,
   ]);
 
-  const canProceedFromReasons = useMemo(() => {
-    return store.selectedReasons.length > 0;
-  }, [store.selectedReasons]);
-
-  const canProceedFromVetSelection = useMemo(() => {
-    return (
-      store.selectedClinicId !== null &&
-      store.selectedVetId !== null &&
-      store.selectedTimeSlotId !== null
-    );
-  }, [store.selectedClinicId, store.selectedVetId, store.selectedTimeSlotId]);
+  const canProceedFromSlot = useMemo(() => {
+    return store.selectedTimeSlotId !== null;
+  }, [store.selectedTimeSlotId]);
 
   const canProceedFromOtp = useMemo(() => {
     return store.otp.length === 6;
@@ -42,17 +34,10 @@ export function useBookingForm() {
   const goToNextScreen = () => {
     switch (store.currentScreen) {
       case 'patient':
-        store.setCurrentScreen('reasons');
+        store.setCurrentScreen('choose-slot');
         break;
-      case 'reasons':
-        store.setCurrentScreen('vet-selection');
-        break;
-      case 'vet-selection':
-        if (!store.isExistingUser) {
-          store.setCurrentScreen('otp');
-        } else {
-          store.setCurrentScreen('success');
-        }
+      case 'choose-slot':
+        store.setCurrentScreen('otp');
         break;
       case 'otp':
         store.setCurrentScreen('success');
@@ -62,29 +47,21 @@ export function useBookingForm() {
 
   const goToPreviousScreen = () => {
     switch (store.currentScreen) {
-      case 'reasons':
+      case 'choose-slot':
         store.setCurrentScreen('patient');
         break;
-      case 'vet-selection':
-        store.setCurrentScreen('reasons');
-        break;
       case 'otp':
-        store.setCurrentScreen('vet-selection');
+        store.setCurrentScreen('choose-slot');
         break;
       case 'success':
-        if (!store.isExistingUser) {
-          store.setCurrentScreen('otp');
-        } else {
-          store.setCurrentScreen('vet-selection');
-        }
+        store.setCurrentScreen('otp');
         break;
     }
   };
 
   return {
     canProceedFromPatient,
-    canProceedFromReasons,
-    canProceedFromVetSelection,
+    canProceedFromSlot,
     canProceedFromOtp,
     goToNextScreen,
     goToPreviousScreen,

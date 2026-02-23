@@ -4,9 +4,9 @@ import { Button } from '@/components/ui/Button';
 import { Card, CardContent } from '@/components/ui/Card';
 import { clinics } from '@/data/clinics';
 import { vets } from '@/data/vets';
-import { reasons } from '@/data/reasons';
 import { speciesOptions } from '@/data/species';
 import { getTimeSlotsForVet } from '@/data/timeslots';
+import { visitTypes } from '@/data/visitTypes';
 import { CheckCircle2, Calendar, MapPin, Clock, User, Heart } from 'lucide-react';
 import { useTranslation, interpolate } from '@/i18n';
 
@@ -16,7 +16,7 @@ export function SuccessScreen() {
 
   const clinic = clinics.find((c) => c.id === store.selectedClinicId);
   const vet = vets.find((v) => v.id === store.selectedVetId);
-  const selectedReasons = reasons.filter((r) => store.selectedReasons.includes(r.id));
+  const visitType = visitTypes.find((vt) => vt.id === store.selectedVisitTypeId);
   const timeSlots = vet ? getTimeSlotsForVet(vet.id, store.selectedDate) : [];
   const timeSlot = timeSlots.find((ts) => ts.id === store.selectedTimeSlotId);
 
@@ -110,19 +110,14 @@ export function SuccessScreen() {
             </div>
           </div>
 
-          <div className="pt-2 border-t border-border">
-            <p className="text-sm text-muted-foreground mb-2">{t.success.reasonsForVisit}</p>
-            <div className="flex flex-wrap gap-2">
-              {selectedReasons.map((reason) => (
-                <span
-                  key={reason.id}
-                  className="px-2.5 py-1 bg-accent text-primary text-sm rounded-lg font-medium"
-                >
-                  {reason.name}
-                </span>
-              ))}
+          {visitType && (
+            <div className="pt-2 border-t border-border">
+              <p className="text-sm text-muted-foreground mb-2">{t.success.reasonsForVisit}</p>
+              <span className="px-2.5 py-1 bg-accent text-primary text-sm rounded-lg font-medium">
+                {visitType.name}
+              </span>
             </div>
-          </div>
+          )}
         </CardContent>
       </Card>
 

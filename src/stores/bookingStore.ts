@@ -10,7 +10,10 @@ const initialState = {
   newUserName: '',
   newPetSpecies: null,
   newPetName: '',
-  selectedReasons: [],
+  selectedBranchId: null,
+  selectedVisitTypeId: null,
+  sortByDistance: false,
+  locationAddress: '',
   selectedClinicId: null,
   selectedDate: new Date(),
   selectedVetId: null,
@@ -31,12 +34,12 @@ export const useBookingStore = create<BookingState>((set) => ({
   setNewPetSpecies: (species: Species | null) => set({ newPetSpecies: species }),
   setNewPetName: (name: string) => set({ newPetName: name }),
 
-  toggleReason: (reasonId: string) =>
-    set((state) => ({
-      selectedReasons: state.selectedReasons.includes(reasonId)
-        ? state.selectedReasons.filter((id) => id !== reasonId)
-        : [...state.selectedReasons, reasonId],
-    })),
+  setSelectedBranchId: (branchId: string | null) =>
+    set({ selectedBranchId: branchId, selectedVetId: null, selectedTimeSlotId: null }),
+  setSelectedVisitTypeId: (visitTypeId: string | null) =>
+    set({ selectedVisitTypeId: visitTypeId }),
+  setSortByDistance: (sort: boolean) => set({ sortByDistance: sort }),
+  setLocationAddress: (address: string) => set({ locationAddress: address }),
 
   setSelectedClinicId: (clinicId: string | null) =>
     set({ selectedClinicId: clinicId, selectedVetId: null, selectedTimeSlotId: null }),

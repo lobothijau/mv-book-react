@@ -1,8 +1,7 @@
 import { useBookingStore } from '@/stores/bookingStore';
 import {
   PatientScreen,
-  ReasonsScreen,
-  VetSelectionScreen,
+  ChooseSlotScreen,
   OtpScreen,
   SuccessScreen,
 } from '@/screens';
@@ -18,10 +17,8 @@ function App() {
     switch (currentScreen) {
       case 'patient':
         return <PatientScreen />;
-      case 'reasons':
-        return <ReasonsScreen />;
-      case 'vet-selection':
-        return <VetSelectionScreen />;
+      case 'choose-slot':
+        return <ChooseSlotScreen />;
       case 'otp':
         return <OtpScreen />;
       case 'success':
@@ -44,7 +41,7 @@ function App() {
           {(() => {
             const steps = [
               { label: t.app.steps.basicInfo, screens: ['patient'] },
-              { label: t.app.steps.chooseSlot, screens: ['reasons', 'vet-selection'] },
+              { label: t.app.steps.chooseSlot, screens: ['choose-slot'] },
               { label: t.app.steps.verify, screens: ['otp'] },
               { label: t.app.steps.confirmed, screens: ['success'] },
             ];

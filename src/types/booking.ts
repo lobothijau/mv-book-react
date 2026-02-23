@@ -23,10 +23,17 @@ export interface Clinic {
   longitude: number;
 }
 
+export interface VisitType {
+  id: string;
+  name: string;
+  description: string;
+}
+
 export interface Vet {
   id: string;
   name: string;
   clinicId: string;
+  branchName: string;
   avatar: string;
   specializations: string[];
 }
@@ -48,7 +55,7 @@ export interface Reason {
   category: string;
 }
 
-export type ScreenType = 'patient' | 'reasons' | 'vet-selection' | 'otp' | 'success';
+export type ScreenType = 'patient' | 'choose-slot' | 'otp' | 'success';
 
 export interface BookingState {
   // Patient
@@ -61,10 +68,11 @@ export interface BookingState {
   newPetSpecies: Species | null;
   newPetName: string;
 
-  // Reasons
-  selectedReasons: string[];
-
-  // Vet Selection
+  // Choose Slot
+  selectedBranchId: string | null;
+  selectedVisitTypeId: string | null;
+  sortByDistance: boolean;
+  locationAddress: string;
   selectedClinicId: string | null;
   selectedDate: Date;
   selectedVetId: string | null;
@@ -82,7 +90,10 @@ export interface BookingState {
   setNewUserName: (name: string) => void;
   setNewPetSpecies: (species: Species | null) => void;
   setNewPetName: (name: string) => void;
-  toggleReason: (reasonId: string) => void;
+  setSelectedBranchId: (branchId: string | null) => void;
+  setSelectedVisitTypeId: (visitTypeId: string | null) => void;
+  setSortByDistance: (sort: boolean) => void;
+  setLocationAddress: (address: string) => void;
   setSelectedClinicId: (clinicId: string | null) => void;
   setSelectedDate: (date: Date) => void;
   setSelectedVetId: (vetId: string | null) => void;

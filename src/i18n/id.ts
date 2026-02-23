@@ -123,6 +123,21 @@ export const id: TranslationKeys = {
     eyeProblemsDesc: 'Infeksi mata, kotoran mata, dan masalah penglihatan',
   },
 
+  slot: {
+    backToBasicInfo: 'Kembali ke info dasar',
+    title: 'Pilih jadwal kamu',
+    subtitle: 'Pilih waktu yang nyaman untuk jadwal kamu',
+    selectDate: 'Pilih Tanggal',
+    availableDoctors: 'Dokter Tersedia',
+    branch: 'Cabang:',
+    allBranches: 'Semua cabang',
+    visitType: 'Jenis Kunjungan:',
+    sortByDistance: 'Urutkan dokter berdasarkan jarak terdekat',
+    enterLocation: 'Masukkan lokasi kamu untuk melihat dokter terdekat',
+    locationPlaceholder: 'Masukkan lokasi kamu',
+    generalPractitioner: 'Dokter Umum',
+  },
+
   vet: {
     title: 'Pilih dokter hewanmu',
     subtitle: 'Pilih klinik, tanggal, dan waktu untuk jadwalmu',

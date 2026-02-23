@@ -7,25 +7,22 @@ function generateTimeSlotsForVet(vetId: string, date: Date): TimeSlot[] {
   const dateStr = format(date, 'yyyy-MM-dd');
   const times = [
     '09:00',
-    '09:30',
-    '10:00',
-    '10:30',
+    '09:40',
+    '10:20',
     '11:00',
-    '11:30',
+    '11:40',
     '13:00',
-    '13:30',
-    '14:00',
-    '14:30',
+    '13:40',
+    '14:20',
     '15:00',
-    '15:30',
-    '16:00',
-    '16:30',
+    '15:40',
+    '16:20',
   ];
 
   times.forEach((time, index) => {
     const isAvailable = Math.random() > 0.3;
     const [hours, minutes] = time.split(':').map(Number);
-    const endMinutes = minutes + 30;
+    const endMinutes = minutes + 40;
     const endTime =
       endMinutes >= 60
         ? `${String(hours + 1).padStart(2, '0')}:${String(endMinutes - 60).padStart(2, '0')}`
@@ -51,7 +48,7 @@ export function getTimeSlotsForVet(vetId: string, date: Date): TimeSlot[] {
 export function getAvailableDates(): Date[] {
   const dates: Date[] = [];
   const today = new Date();
-  for (let i = 0; i < 14; i++) {
+  for (let i = 0; i < 30; i++) {
     dates.push(addDays(today, i));
   }
   return dates;

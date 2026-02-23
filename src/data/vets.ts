@@ -10,6 +10,7 @@ export const vets: Vet[] = [
     id: 'ester',
     name: 'drh. Ester Sembiring',
     clinicId: 'kemang',
+    branchName: 'ModernVet Kemang',
     avatar: esterAvatar,
     specializations: ['General Practice', 'Surgery'],
   },
@@ -17,6 +18,7 @@ export const vets: Vet[] = [
     id: 'anjani',
     name: 'drh. Anjani Rajali',
     clinicId: 'kemang',
+    branchName: 'ModernVet Kemang',
     avatar: anjaniAvatar,
     specializations: ['Dermatology', 'Internal Medicine'],
   },
@@ -24,6 +26,7 @@ export const vets: Vet[] = [
     id: 'reynaldo',
     name: 'drh. Reynaldo Kasendra',
     clinicId: 'radio-dalam',
+    branchName: 'ModernVet Radio Dalam',
     avatar: reynaldoAvatar,
     specializations: ['Exotic Animals', 'General Practice'],
   },
@@ -31,13 +34,13 @@ export const vets: Vet[] = [
     id: 'piter',
     name: 'drh. Piter Kombo',
     clinicId: 'kuningan',
+    branchName: 'ModernVet Kuningan',
     avatar: piterAvatar,
     specializations: ['Dentistry', 'Surgery'],
   },
 ];
 
 export function getVetsByClinic(clinicId: string): Vet[] {
-  // PIK shows all vets
   if (clinicId === 'pik') {
     return vets;
   }

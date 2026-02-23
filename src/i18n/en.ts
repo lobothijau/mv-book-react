@@ -121,6 +121,21 @@ export const en = {
     eyeProblemsDesc: 'Eye infections, discharge, and vision issues',
   },
 
+  slot: {
+    backToBasicInfo: 'Back to basic info',
+    title: 'Choose your slot',
+    subtitle: 'Select a convenient time for your appointment',
+    selectDate: 'Select Date',
+    availableDoctors: 'Available Doctors',
+    branch: 'Branch:',
+    allBranches: 'All branches',
+    visitType: 'Visit Type:',
+    sortByDistance: 'Sort doctors by closest distance',
+    enterLocation: 'Enter your location to see the closest doctors first',
+    locationPlaceholder: 'Enter your location',
+    generalPractitioner: 'General Practitioner',
+  },
+
   vet: {
     title: 'Choose your vet',
     subtitle: 'Select a clinic, date, and time for your appointment',
