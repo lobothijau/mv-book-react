@@ -32,8 +32,8 @@ function App() {
     <div className="bg-background min-h-screen">
       <div className="mx-auto max-w-3xl px-4 py-8">
         <div className="mb-6">
-          <div className="relative flex justify-center items-center">
-            <img src="/images/logo.svg" alt={t.app.brand} className="h-7" />
+          <div className="relative flex justify-start md:justify-center items-center">
+            <img src="/images/logo.svg" alt={t.app.brand} className="h-5 md:h-7" />
             <div className="right-0 absolute">
               <LanguageSwitcher />
             </div>
